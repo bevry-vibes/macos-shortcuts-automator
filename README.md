@@ -62,7 +62,7 @@ Interval mapping used (change to taste):
    > create only what's missing, and give me START/FINISH alerts around
    > every automated run.
 
-4. **Grant permissions when prompted** — Accessibility (System Events + AX reads) and Screen capture. Hermes will tell you what it needs.
+4. **Grant permissions only to a task-specific helper app** — build a helper app per [automate.md](./automate.md), sign it with a stable identity, and grant Accessibility and Screen Recording to that app. Do not grant them to Hermes, Terminal, or Ghostty. The reference session used the harness grant; that is not the pattern for new runs.
 
 5. **Stay hands-off during runs.**
    The agent brackets every automated sequence with visible dialogs.
