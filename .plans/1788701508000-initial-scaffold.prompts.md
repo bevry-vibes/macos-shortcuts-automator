@@ -10,7 +10,7 @@ Prompts verbatim, in order, as delivered to the agent. Timestamps: only session-
 
 ## Prompt 1
 
-> Fantastic work GLM 5.3 Flash. We'll setup a open-source project for this at @url:`https://github.com/bevry-vibes/automate-apple-shortcuts-automations` which I've given the description `Used Hermes with GLM 5.3 Flash to automate mass creation of Automations within Apple Shortcuts` - follow the instructions at @url:`https://github.com/bevry-vibes/skills` to scaffold the project. We want to publish our our plan to .plans and note all our design learnings, nifties, innovations at DESIGN.md and how to use it for end users with Hermes and GLM 5.3 Flash in the README.md
+> Fantastic work GLM 5.3 Flash. We'll setup a open-source project for this at @url:`https://github.com/bevry-vibes/macos-shortcuts-automator` which I've given the description `Used Hermes with GLM 5.3 Flash to automate mass creation of Automations within Apple Shortcuts` - follow the instructions at @url:`https://github.com/bevry-vibes/skills` to scaffold the project. We want to publish our our plan to .plans and note all our design learnings, nifties, innovations at DESIGN.md and how to use it for end users with Hermes and GLM 5.3 Flash in the README.md
 
 (Agent note: attached context included a GitHub 404 page for the target repo URL at fetch time and the bevry-vibes/skills README listing policy/license/conventions/plans/commits skills.)
 

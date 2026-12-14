@@ -1,4 +1,4 @@
-# automate-apple-shortcuts-automations
+# macos-shortcuts-automator
 
 Mass-create time-of-day Automations in Apple Shortcuts on macOS — driven by an AI agent, verified end-to-end.
 This repo documents the proven pipeline: 288 automations (one per 5-minute slot across 24 hours), created, audited, and deduplicated in one working session.
