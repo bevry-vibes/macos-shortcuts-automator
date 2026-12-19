@@ -8,9 +8,9 @@ coordinate click).
 
 usage: python real_click.py X Y [DOUBLE]
 
-Requires PyObjC (pyobjc-framework-ApplicationServices). Accessibility (and on
-modern macOS, Screen Recording for some targets) permission required for the
-hosting terminal/process.
+Requires PyObjC (pyobjc-framework-ApplicationServices). System & App Protection
+Override (called Accessibility on earlier macOS) and, on some targets, Screen
+Recording permission are required for the hosting terminal/process.
 
 Provenance: this exact mechanism was the ONLY thing that could (a) focus the
 Apple Shortcuts time picker's hour segment for typing, and (b) press the

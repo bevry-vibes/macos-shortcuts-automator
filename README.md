@@ -8,7 +8,7 @@ This repo documents the proven pipeline: 288 automations (one per 5-minute slot 
 ## What this is
 
 A playbook + design record for using **Hermes Agent** running **GLM 5.3 Flash** (via Ollama Cloud) to automate mass creation of Automations within Apple Shortcuts.
-Apple provides no scripting interface for Automations — the GUI is the API — so the agent drives the real UI: keyboard, Accessibility actions, and true mouse events, with machine-verified state after every step.
+Apple provides no scripting interface for Automations — the GUI is the API — so the agent drives the real UI: keyboard, AX actions, and true mouse events, with machine-verified state after every step.
 
 - **DESIGN.md** — the full design learnings, nifties, and innovations (coordinate spaces, AX vs SwiftUI control behavior, verification loops, OCR tooling, batch orchestration)
 - **[scripts/](scripts/README.md)** — the session's working helper scripts, ready to use: generic macOS GUI automation + Shortcuts-app flows (audited against the live app).
@@ -62,7 +62,7 @@ Interval mapping used (change to taste):
    > create only what's missing, and give me START/FINISH alerts around
    > every automated run.
 
-4. **Grant permissions only to a task-specific helper app** — build a helper app per [automate.md](./automate.md), sign it with a stable identity, and grant Accessibility and Screen Recording to that app. Do not grant them to Hermes, Terminal, or Ghostty. The reference session used the harness grant; that is not the pattern for new runs.
+4. **Grant permissions only to a task-specific helper app** — build a helper app per [automate.md](./automate.md), sign it with a stable identity, and grant System & App Protection Override (called Accessibility on earlier macOS) and Screen Recording to that app. Do not grant them to Hermes, Terminal, or Ghostty. The reference session used the harness grant; that is not the pattern for new runs.
 
 5. **Stay hands-off during runs.**
    The agent brackets every automated sequence with visible dialogs.
@@ -74,13 +74,13 @@ Interval mapping used (change to taste):
    One calibration covers the whole batch — the dialogs are fixed-size and centered.
 
 7. **Expect an audit pass at the end.**
-   The agent reads the full automation list via Accessibility, diffs it against the expected schedule, deletes any duplicates (with your confirmation dialog handled automatically), and re-verifies.
+   The agent reads the full automation list via the AX API, diffs it against the expected schedule, deletes any duplicates (with your confirmation dialog handled automatically), and re-verifies.
    Ask for the audit report explicitly: *"verify every 5-minute slot exists exactly once with the correct interval"*.
 
 ### Prompt patterns that worked
 
 - **Existence-first**: "check what already exists before creating anything" — avoids duplicates from the start.
-- **Verify-per-step**: "after every step, verify by reading the accessibility tree / taking a screenshot".
+- **Verify-per-step**: "after every step, verify by reading the AX tree / taking a screenshot".
 - **Incremental batching**: run the first 5–15, verify, then release the full batch.
 - **Named cleanup**: "delete duplicates; the confirm dialog's default button is Cancel, press the red Delete instead".
 
